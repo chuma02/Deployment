@@ -1,0 +1,162 @@
+@import "tailwindcss";
+
+:root {
+  --background: #f3f6f9;
+  --foreground: #102a43;
+  --ink-soft: #486581;
+  --surface: #ffffff;
+  --accent: #0f766e;
+  --accent-strong: #115e59;
+  --line: #d9e2ec;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-surface: var(--surface);
+  --color-accent: var(--accent);
+  --color-line: var(--line);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-geist-sans), "Segoe UI", sans-serif;
+}
+
+.page-shell {
+  min-height: 100vh;
+  background:
+    radial-gradient(circle at 8% 10%, rgba(15, 118, 110, 0.18), transparent 40%),
+    radial-gradient(circle at 92% 15%, rgba(15, 118, 110, 0.16), transparent 38%),
+    linear-gradient(180deg, #f8fafc 0%, #edf2f7 100%);
+  padding: 2.5rem 1rem;
+}
+
+.content-wrap {
+  max-width: 1080px;
+  margin: 0 auto;
+  display: grid;
+  gap: 1rem;
+}
+
+.hero-panel,
+.grid-panel,
+.compliance-panel {
+  background: rgba(255, 255, 255, 0.94);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  box-shadow: 0 10px 25px rgba(16, 42, 67, 0.07);
+}
+
+.hero-panel {
+  padding: 2rem;
+}
+
+.eyebrow {
+  margin: 0;
+  text-transform: uppercase;
+  letter-spacing: 0.12rem;
+  font-size: 0.77rem;
+  color: var(--accent-strong);
+  font-weight: 700;
+}
+
+h1 {
+  margin: 0.5rem 0;
+  font-size: clamp(1.8rem, 4vw, 3.1rem);
+  line-height: 1.1;
+}
+
+.subtitle {
+  max-width: 64ch;
+  color: var(--ink-soft);
+}
+
+.cta-row {
+  margin-top: 1rem;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.8rem;
+}
+
+.button-primary,
+.button-secondary {
+  text-decoration: none;
+  border-radius: 999px;
+  padding: 0.66rem 1.1rem;
+  font-weight: 600;
+}
+
+.button-primary {
+  color: #ffffff;
+  background: linear-gradient(120deg, #0f766e, #0f5f75);
+}
+
+.button-secondary {
+  color: var(--accent-strong);
+  border: 1px solid #9cc0cc;
+}
+
+.grid-panel {
+  padding: 1.25rem;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+  gap: 0.8rem;
+}
+
+.stage-card {
+  background: #f8fbff;
+  border: 1px solid #d5e3ea;
+  border-radius: 12px;
+  padding: 1rem;
+}
+
+.stage-title {
+  margin: 0;
+  font-weight: 700;
+}
+
+.stage-detail {
+  margin: 0.35rem 0 0;
+  color: var(--ink-soft);
+  font-size: 0.96rem;
+}
+
+.stage-badge {
+  display: inline-block;
+  margin-top: 0.7rem;
+  background: #d9f3f1;
+  color: #0f766e;
+  font-size: 0.82rem;
+  border-radius: 999px;
+  padding: 0.25rem 0.55rem;
+  font-weight: 700;
+}
+
+.compliance-panel {
+  padding: 1.35rem;
+}
+
+.compliance-panel h2 {
+  margin-top: 0;
+}
+
+.compliance-panel ul {
+  margin: 0;
+  padding-left: 1rem;
+  color: var(--ink-soft);
+}
+
+@media (max-width: 768px) {
+  .page-shell {
+    padding: 1.4rem 0.8rem;
+  }
+
+  .hero-panel {
+    padding: 1.35rem;
+  }
+}
